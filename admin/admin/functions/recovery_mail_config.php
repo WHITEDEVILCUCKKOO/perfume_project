@@ -1,0 +1,1 @@
+<?php return ['host'=>'smtp.example.com','username'=>'','password'=>'','encryption'=>'ssl','port'=>465,'testing_mode'=>false];

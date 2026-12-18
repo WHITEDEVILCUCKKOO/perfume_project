@@ -1,0 +1,1 @@
+function shopTheme(){let t=document.documentElement.dataset.theme==='night'?'day':'night';document.documentElement.dataset.theme=t;localStorage.setItem('shopTheme',t)}

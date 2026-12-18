@@ -15,6 +15,7 @@ try {
         $basalteX91Price = $basalteX91Row['sale_price'] ?? $basalteX91Row['original_price'];
         $basalteX91Products[] = [
             'id' => (int)$basalteX91Row['id'],
+            'u' => 'product_details.php?slug=' . rawurlencode((string)$basalteX91Row['slug']),
             'n' => $basalteX91Row['name'],
             'src' => $basalteX91Path !== '' ? $basalteX91ImageBase . ltrim($basalteX91Path, '/') : '',
             'c' => ['#eaa35c','#e97b91','#8ea477','#758aff'][count($basalteX91Products)],
@@ -44,9 +45,7 @@ if ($basalteX91Products):
         --basalteX91-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif
     }
 
-    #basalteX91 * {
-        box-sizing: border-box
-    }
+    #basalteX91 * { box-sizing: border-box }
 
     #basalteX91 {
         margin: 0;
@@ -62,51 +61,21 @@ if ($basalteX91Products):
         -webkit-font-smoothing: antialiased
     }
 
-    #basalteX91 .basalteX91-button {
-        font: inherit;
-        color: inherit;
-        cursor: pointer;
-        background: none;
-        border: 0;
-        padding: 0
-    }
+    #basalteX91 .basalteX91-button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0 }
+    #basalteX91 .basalteX91-button:focus-visible { outline: 2px solid var(--basalteX91-acc); outline-offset: 3px }
 
-    #basalteX91 .basalteX91-button:focus-visible {
-        outline: 2px solid var(--basalteX91-acc);
-        outline-offset: 3px
-    }
-
-    #basalteX91 #basalteX91-stage {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        background: #000;
-        touch-action: pan-y
-    }
+    #basalteX91 #basalteX91-stage { position: absolute; inset: 0; overflow: hidden; background: #000; touch-action: pan-y }
 
     #basalteX91 #basalteX91-cam {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100cqw;
-        height: 100cqh;
-        transform-origin: 0 0;
-        will-change: transform
+        position: absolute; left: 0; top: 0;
+        width: 100cqw; height: 100cqh;
+        transform-origin: 0 0; will-change: transform
     }
 
-    #basalteX91 #basalteX91-wallw {
-        position: absolute;
-        inset: 0
-    }
+    #basalteX91 #basalteX91-wallw { position: absolute; inset: 0 }
 
     #basalteX91 .basalteX91-wall,
-    #basalteX91 .basalteX91-wallfx {
-        position: absolute;
-        left: -150cqw;
-        right: -150cqw;
-        top: -20cqh;
-        height: 99cqh
-    }
+    #basalteX91 .basalteX91-wallfx { position: absolute; left: -150cqw; right: -150cqw; top: -20cqh; height: 99cqh }
 
     #basalteX91 .basalteX91-wall {
         background: #1b1b1d url(img/wall.jpg) repeat;
@@ -119,11 +88,7 @@ if ($basalteX91Products):
     }
 
     #basalteX91 .basalteX91-floor {
-        position: absolute;
-        left: -150cqw;
-        right: -150cqw;
-        top: 79cqh;
-        height: 80cqh;
+        position: absolute; left: -150cqw; right: -150cqw; top: 79cqh; height: 80cqh;
         background: linear-gradient(#0b0b0d, #010101 70%);
         border-top: 1px solid rgba(255, 255, 255, .09)
     }
@@ -131,79 +96,43 @@ if ($basalteX91Products):
     #basalteX91 #basalteX91-glows,
     #basalteX91 #basalteX91-refls,
     #basalteX91 #basalteX91-niches,
-    #basalteX91 #basalteX91-labels {
-        position: absolute;
-        inset: 0
-    }
+    #basalteX91 #basalteX91-labels { position: absolute; inset: 0 }
 
     #basalteX91 .basalteX91-glow {
-        position: absolute;
-        pointer-events: none;
-        mix-blend-mode: screen;
-        opacity: .1;
+        position: absolute; pointer-events: none; mix-blend-mode: screen; opacity: .1;
         transition: opacity .6s, filter .7s;
         background: radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--basalteX91-a) 60%, transparent), transparent 68%)
     }
-
-    #basalteX91 .basalteX91-glow.basalteX91-hot {
-        opacity: .8
-    }
+    #basalteX91 .basalteX91-glow.basalteX91-hot { opacity: .8 }
 
     #basalteX91 .basalteX91-refl {
-        position: absolute;
-        overflow: hidden;
-        pointer-events: none;
-        opacity: .8;
+        position: absolute; overflow: hidden; pointer-events: none; opacity: .8;
         -webkit-mask-image: linear-gradient(#000, transparent 88%);
         mask-image: linear-gradient(#000, transparent 88%);
         transition: filter .7s
     }
 
     #basalteX91 .basalteX91-refl img {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: .4807;
-        object-fit: cover;
+        display: block; width: 100%; height: auto; aspect-ratio: .4807; object-fit: cover;
         transform: scaleY(-1);
         filter: blur(2.5px) saturate(1.25) brightness(.6);
         transition: filter .5s
     }
-
-    #basalteX91 .basalteX91-refl.basalteX91-hot img {
-        filter: blur(2.5px) saturate(1.25) brightness(1)
-    }
+    #basalteX91 .basalteX91-refl.basalteX91-hot img { filter: blur(2.5px) saturate(1.25) brightness(1) }
 
     #basalteX91 .basalteX91-niche {
-        position: absolute;
-        overflow: hidden;
+        position: absolute; overflow: hidden;
         background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--basalteX91-a) 32%, #000), #050505 72%);
         box-shadow: 0 0 0 1px #000, 0 1.5px 0 rgba(255, 255, 255, .16);
         transition: filter .7s
     }
 
     #basalteX91 .basalteX91-niche img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        filter: brightness(.74);
-        transition: filter .5s;
-        user-select: none;
-        -webkit-user-drag: none
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+        filter: brightness(.74); transition: filter .5s; user-select: none; -webkit-user-drag: none
     }
-
-    #basalteX91 .basalteX91-niche.basalteX91-hot img {
-        filter: brightness(1.14)
-    }
-
-    #basalteX91 .basalteX91-niche i {
-        position: absolute;
-        inset: 0;
-        pointer-events: none
-    }
+    #basalteX91 .basalteX91-niche.basalteX91-hot img { filter: brightness(1.14) }
+    #basalteX91 .basalteX91-niche i { position: absolute; inset: 0; pointer-events: none }
 
     #basalteX91 .basalteX91-shade {
         box-shadow: inset 0 26px 28px -8px rgba(0, 0, 0, .88), inset 0 0 20px rgba(0, 0, 0, .55), inset 8px 0 14px -8px rgba(0, 0, 0, .6), inset -8px 0 14px -8px rgba(0, 0, 0, .6)
@@ -211,67 +140,33 @@ if ($basalteX91Products):
 
     #basalteX91 .basalteX91-lamp {
         background: radial-gradient(ellipse 70% 20% at 50% 1%, color-mix(in srgb, var(--basalteX91-a) 55%, #fff), transparent 72%);
-        mix-blend-mode: screen;
-        opacity: 0;
-        transition: opacity .5s
+        mix-blend-mode: screen; opacity: 0; transition: opacity .5s
     }
 
     #basalteX91 .basalteX91-wash {
         background: linear-gradient(to bottom, color-mix(in srgb, var(--basalteX91-a) 50%, transparent), transparent 62%);
-        mix-blend-mode: screen;
-        opacity: 0;
-        transition: opacity .6s
+        mix-blend-mode: screen; opacity: 0; transition: opacity .6s
     }
 
     #basalteX91 .basalteX91-niche.basalteX91-hot .basalteX91-lamp,
-    #basalteX91 .basalteX91-niche.basalteX91-hot .basalteX91-wash {
-        opacity: 1
-    }
+    #basalteX91 .basalteX91-niche.basalteX91-hot .basalteX91-wash { opacity: 1 }
 
     #basalteX91 .basalteX91-smoke {
-        position: absolute;
-        left: -12cqw;
-        width: 124cqw;
-        height: 21cqw;
+        position: absolute; left: -12cqw; width: 124cqw; height: 21cqw;
         top: calc(77cqh - 21cqw);
-        mix-blend-mode: screen;
-        pointer-events: none;
-        transition: opacity 1s;
+        mix-blend-mode: screen; pointer-events: none; transition: opacity 1s;
         -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 30%, #000 75%, transparent);
         -webkit-mask-composite: source-in;
         mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 30%, #000 75%, transparent);
         mask-composite: intersect
     }
 
-    #basalteX91 .basalteX91-smoke video {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: bottom
-    }
+    #basalteX91 .basalteX91-smoke video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom }
+    #basalteX91 .basalteX91-smoke video:first-child { opacity: .52 }
+    #basalteX91 .basalteX91-smoke video:last-child { opacity: .34; transform: scaleX(-1) }
 
-    #basalteX91 .basalteX91-smoke video:first-child {
-        opacity: .52
-    }
-
-    #basalteX91 .basalteX91-smoke video:last-child {
-        opacity: .34;
-        transform: scaleX(-1)
-    }
-
-    #basalteX91 .basalteX91-lbl {
-        position: absolute;
-        text-align: center;
-        opacity: 0;
-        transition: opacity .5s;
-        pointer-events: none
-    }
-
-    #basalteX91 .basalteX91-lbl.basalteX91-hot {
-        opacity: 1
-    }
+    #basalteX91 .basalteX91-lbl { position: absolute; text-align: center; opacity: 0; transition: opacity .5s; pointer-events: none }
+    #basalteX91 .basalteX91-lbl.basalteX91-hot { opacity: 1 }
 
     #basalteX91 .basalteX91-lbl b {
         display: block;
@@ -280,562 +175,262 @@ if ($basalteX91Products):
     }
 
     #basalteX91 .basalteX91-lbl small {
-        display: block;
-        margin-top: 5px;
+        display: block; margin-top: 5px;
         font: 500 clamp(8px, .7cqw, 10px)/1 var(--basalteX91-sans);
-        letter-spacing: .24em;
-        color: var(--basalteX91-acc)
+        letter-spacing: .24em; color: var(--basalteX91-acc)
     }
 
     #basalteX91.basalteX91-zoom .basalteX91-niche:not(.basalteX91-sel),
     #basalteX91.basalteX91-zoom .basalteX91-refl:not(.basalteX91-sel),
-    #basalteX91.basalteX91-zoom .basalteX91-glow:not(.basalteX91-sel) {
-        filter: blur(7px) brightness(.22)
-    }
+    #basalteX91.basalteX91-zoom .basalteX91-glow:not(.basalteX91-sel) { filter: blur(7px) brightness(.22) }
 
-    #basalteX91.basalteX91-zoom .basalteX91-lbl {
-        opacity: 0
-    }
-
-    #basalteX91.basalteX91-zoom .basalteX91-smoke {
-        opacity: .5
-    }
+    #basalteX91.basalteX91-zoom .basalteX91-lbl { opacity: 0 }
+    #basalteX91.basalteX91-zoom .basalteX91-smoke { opacity: .5 }
 
     #basalteX91 .basalteX91-vig {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
+        position: absolute; inset: 0; pointer-events: none;
         background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0, 0, 0, .78) 100%)
     }
 
     #basalteX91 .basalteX91-grain {
-        position: absolute;
-        inset: -50%;
-        pointer-events: none;
-        opacity: .075;
-        mix-blend-mode: overlay;
+        position: absolute; inset: -50%; pointer-events: none; opacity: .075; mix-blend-mode: overlay;
         animation: basalteX91Gr 1s steps(6) infinite;
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
     }
 
     @keyframes basalteX91Gr {
-        0% {
-            transform: translate(0, 0)
-        }
-
-        20% {
-            transform: translate(-3%, 2%)
-        }
-
-        40% {
-            transform: translate(2%, -3%)
-        }
-
-        60% {
-            transform: translate(-2%, -1%)
-        }
-
-        80% {
-            transform: translate(3%, 3%)
-        }
-
-        100% {
-            transform: translate(0, 0)
-        }
+        0% { transform: translate(0, 0) }
+        20% { transform: translate(-3%, 2%) }
+        40% { transform: translate(2%, -3%) }
+        60% { transform: translate(-2%, -1%) }
+        80% { transform: translate(3%, 3%) }
+        100% { transform: translate(0, 0) }
     }
 
     #basalteX91 #basalteX91-shade {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 1s;
+        position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s;
         background: linear-gradient(90deg, #000 0, #000 10%, rgba(0, 0, 0, .6) 24%, transparent 35%), linear-gradient(270deg, rgba(0, 0, 0, .5), transparent 24%)
     }
+    #basalteX91.basalteX91-zoom #basalteX91-shade { opacity: 1 }
 
-    #basalteX91.basalteX91-zoom #basalteX91-shade {
-        opacity: 1
-    }
-
-    #basalteX91 #basalteX91-curtain {
-        position: absolute;
-        inset: 0;
-        background: #000;
-        z-index: 99;
-        transition: opacity 1.4s ease .1s
-    }
-
-    #basalteX91 #basalteX91-curtain.basalteX91-gone {
-        opacity: 0;
-        pointer-events: none
-    }
+    #basalteX91 #basalteX91-curtain { position: absolute; inset: 0; background: #000; z-index: 99; transition: opacity 1.4s ease .1s }
+    #basalteX91 #basalteX91-curtain.basalteX91-gone { opacity: 0; pointer-events: none }
 
     #basalteX91 #basalteX91-logo {
-        position: absolute;
-        z-index: 20;
+        position: absolute; z-index: 20;
         left: clamp(20px, 3.4cqw, 52px);
         top: calc(env(safe-area-inset-top, 0px) + 26px);
-        text-align: left;
-        text-shadow: 0 2px 16px rgba(0, 0, 0, .9)
+        text-align: left; text-shadow: 0 2px 16px rgba(0, 0, 0, .9)
     }
-
-    #basalteX91 #basalteX91-logo b {
-        display: block;
-        font: 800 15px/1 var(--basalteX91-sans);
-        letter-spacing: .3em
-    }
-
-    #basalteX91 #basalteX91-logo small {
-        display: block;
-        margin-top: 7px;
-        font: 500 7.5px/1 var(--basalteX91-sans);
-        letter-spacing: .42em;
-        color: rgba(255, 255, 255, .55)
-    }
+    #basalteX91 #basalteX91-logo b { display: block; font: 800 15px/1 var(--basalteX91-sans); letter-spacing: .3em }
+    #basalteX91 #basalteX91-logo small { display: block; margin-top: 7px; font: 500 7.5px/1 var(--basalteX91-sans); letter-spacing: .42em; color: rgba(255, 255, 255, .55) }
 
     #basalteX91 #basalteX91-pill {
-        position: absolute;
-        z-index: 20;
-        left: 50%;
-        transform: translateX(-50%);
+        position: absolute; z-index: 20; left: 50%; transform: translateX(-50%);
         top: calc(env(safe-area-inset-top, 0px) + 24px);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 9px 18px;
-        border-radius: 99px;
-        background: rgba(255, 255, 255, .07);
-        border: 1px solid rgba(255, 255, 255, .16);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        font: 500 10px/1 var(--basalteX91-sans);
-        letter-spacing: .22em;
-        text-transform: uppercase;
-        white-space: nowrap
+        display: flex; align-items: center; gap: 12px; padding: 9px 18px; border-radius: 99px;
+        background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        font: 500 10px/1 var(--basalteX91-sans); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap
     }
-
-    #basalteX91 #basalteX91-pill .basalteX91-dot {
-        opacity: .4
-    }
-
-    #basalteX91 #basalteX91-pill button:hover {
-        color: var(--basalteX91-acc)
-    }
+    #basalteX91 #basalteX91-pill .basalteX91-dot { opacity: .4 }
+    #basalteX91 #basalteX91-pill button:hover { color: var(--basalteX91-acc) }
 
     #basalteX91 #basalteX91-badge {
-        display: inline-grid;
-        place-items: center;
-        min-width: 18px;
-        height: 18px;
-        padding: 0 5px;
-        margin-left: 6px;
-        border-radius: 99px;
-        background: var(--basalteX91-acc);
-        color: #000;
-        font-weight: 600;
-        letter-spacing: 0;
+        display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px;
+        border-radius: 99px; background: var(--basalteX91-acc); color: #000; font-weight: 600; letter-spacing: 0;
         transition: background .9s
     }
-
-    #basalteX91 #basalteX91-badge.basalteX91-pop {
-        animation: basalteX91Pop .45s cubic-bezier(.3, 1.8, .5, 1)
-    }
+    #basalteX91 #basalteX91-badge.basalteX91-pop { animation: basalteX91Pop .45s cubic-bezier(.3, 1.8, .5, 1) }
 
     @keyframes basalteX91Pop {
-        0% {
-            transform: scale(1)
-        }
-
-        40% {
-            transform: scale(1.5)
-        }
-
-        100% {
-            transform: scale(1)
-        }
+        0% { transform: scale(1) }
+        40% { transform: scale(1.5) }
+        100% { transform: scale(1) }
     }
 
     #basalteX91 .basalteX91-hero {
-        position: absolute;
-        z-index: 10;
+        position: absolute; z-index: 10;
         left: clamp(20px, 3.4cqw, 52px);
         bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5cqh);
         max-width: min(560px, 60cqw);
-        transition: opacity .8s;
-        pointer-events: none
+        transition: opacity .8s; pointer-events: none
     }
-
-    #basalteX91 .basalteX91-hero p {
-        margin: 0;
-        font: 500 9px/1.4 var(--basalteX91-sans);
-        letter-spacing: .3em;
-        color: rgba(255, 255, 255, .6)
-    }
-
-    #basalteX91 .basalteX91-hero h1 {
-        margin: 10px 0 10px;
-        font: 300 clamp(34px, 4.6cqw, 68px)/1 var(--basalteX91-serif);
-        letter-spacing: -.015em
-    }
-
-    #basalteX91 .basalteX91-hero h1 em {
-        color: var(--basalteX91-acc)
-    }
-
-    #basalteX91 .basalteX91-hero span {
-        font: 400 12px/1.5 var(--basalteX91-sans);
-        color: rgba(255, 255, 255, .6)
-    }
+    #basalteX91 .basalteX91-hero p { margin: 0; font: 500 9px/1.4 var(--basalteX91-sans); letter-spacing: .3em; color: rgba(255, 255, 255, .6) }
+    #basalteX91 .basalteX91-hero h1 { margin: 10px 0 10px; font: 300 clamp(34px, 4.6cqw, 68px)/1 var(--basalteX91-serif); letter-spacing: -.015em }
+    #basalteX91 .basalteX91-hero h1 em { color: var(--basalteX91-acc) }
+    #basalteX91 .basalteX91-hero span { font: 400 12px/1.5 var(--basalteX91-sans); color: rgba(255, 255, 255, .6) }
 
     #basalteX91 .basalteX91-hint {
-        position: absolute;
-        z-index: 10;
+        position: absolute; z-index: 10;
         right: clamp(20px, 3.4cqw, 52px);
         bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5cqh);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font: 500 9px/1 var(--basalteX91-sans);
-        letter-spacing: .26em;
-        color: rgba(255, 255, 255, .7);
-        transition: opacity .8s;
-        pointer-events: none
+        display: flex; align-items: center; gap: 12px;
+        font: 500 9px/1 var(--basalteX91-sans); letter-spacing: .26em; color: rgba(255, 255, 255, .7);
+        transition: opacity .8s; pointer-events: none
     }
-
-    #basalteX91 .basalteX91-hint i {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--basalteX91-acc);
-        box-shadow: 0 0 12px 2px var(--basalteX91-acc)
-    }
+    #basalteX91 .basalteX91-hint i { width: 7px; height: 7px; border-radius: 50%; background: var(--basalteX91-acc); box-shadow: 0 0 12px 2px var(--basalteX91-acc) }
 
     #basalteX91.basalteX91-zoom .basalteX91-hero,
-    #basalteX91.basalteX91-zoom .basalteX91-hint {
-        opacity: 0
-    }
+    #basalteX91.basalteX91-zoom .basalteX91-hint { opacity: 0 }
 
     #basalteX91 .basalteX91-panel {
-        position: absolute;
-        z-index: 30;
-        left: clamp(24px, 5cqw, 72px);
-        top: 50%;
-        width: 290px;
-        transform: translateY(-50%);
-        visibility: hidden;
-        transition: visibility 0s .6s
+        position: absolute; z-index: 30;
+        left: clamp(24px, 5cqw, 72px); top: 50%; width: 290px;
+        transform: translateY(-50%); visibility: hidden; transition: visibility 0s .6s
     }
+    #basalteX91 .basalteX91-panel.basalteX91-in { visibility: visible; transition: none }
 
-    #basalteX91 .basalteX91-panel.basalteX91-in {
-        visibility: visible;
-        transition: none
-    }
-
-    #basalteX91 .basalteX91-st {
-        opacity: 0;
-        filter: blur(8px);
-        transform: translateY(14px);
-        transition: opacity .35s, filter .35s, transform .35s
-    }
-
+    #basalteX91 .basalteX91-st { opacity: 0; filter: blur(8px); transform: translateY(14px); transition: opacity .35s, filter .35s, transform .35s }
     #basalteX91 .basalteX91-panel.basalteX91-in .basalteX91-st {
-        opacity: 1;
-        filter: none;
-        transform: none;
+        opacity: 1; filter: none; transform: none;
         transition: opacity .8s var(--basalteX91-d, 0s), filter .8s var(--basalteX91-d, 0s), transform .8s var(--basalteX91-d, 0s) cubic-bezier(.2, .8, .2, 1)
     }
 
     #basalteX91 .basalteX91-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 10px 17px;
-        border-radius: 99px;
-        border: 1px solid rgba(255, 255, 255, .38);
-        background: rgba(255, 255, 255, .09);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        font: 600 10px/1 var(--basalteX91-sans);
-        letter-spacing: .2em;
-        text-transform: uppercase;
-        margin-bottom: 34px
+        display: inline-flex; align-items: center; gap: 9px; padding: 10px 17px; border-radius: 99px;
+        border: 1px solid rgba(255, 255, 255, .38); background: rgba(255, 255, 255, .09);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        font: 600 10px/1 var(--basalteX91-sans); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 34px
     }
+    #basalteX91 .basalteX91-back:hover { color: var(--basalteX91-acc); border-color: var(--basalteX91-acc) }
+    #basalteX91 .basalteX91-back span { display: inline-block; transition: transform .3s }
+    #basalteX91 .basalteX91-back:hover span { transform: translateX(-4px) }
 
-    #basalteX91 .basalteX91-back:hover {
-        color: var(--basalteX91-acc);
-        border-color: var(--basalteX91-acc)
-    }
+    #basalteX91 .basalteX91-eb { font: 500 9px/1.4 var(--basalteX91-sans); letter-spacing: .3em; color: var(--basalteX91-acc); text-transform: uppercase; margin-bottom: 14px }
 
-    #basalteX91 .basalteX91-back span {
-        display: inline-block;
-        transition: transform .3s
-    }
-
-    #basalteX91 .basalteX91-back:hover span {
-        transform: translateX(-4px)
-    }
-
-    #basalteX91 .basalteX91-eb {
-        font: 500 9px/1.4 var(--basalteX91-sans);
-        letter-spacing: .3em;
-        color: var(--basalteX91-acc);
-        text-transform: uppercase;
-        margin-bottom: 14px
-    }
-
-    #basalteX91 #basalteX91-nm {
-        margin: 0 0 16px;
-        font: 300 clamp(36px, 3.6cqw, 50px)/1.02 var(--basalteX91-serif);
-        letter-spacing: -.015em
-    }
-
+    #basalteX91 #basalteX91-nm { margin: 0 0 16px; font: 300 clamp(36px, 3.6cqw, 50px)/1.02 var(--basalteX91-serif); letter-spacing: -.015em }
     #basalteX91 #basalteX91-nm .basalteX91-L {
-        display: inline-block;
-        opacity: 0;
-        filter: blur(6px);
-        transform: translateY(.4em);
-        transition: opacity .3s, filter .3s, transform .3s;
-        white-space: pre
+        display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(.4em);
+        transition: opacity .3s, filter .3s, transform .3s; white-space: pre
     }
-
     #basalteX91 .basalteX91-panel.basalteX91-in #basalteX91-nm .basalteX91-L {
-        opacity: 1;
-        filter: none;
-        transform: none;
+        opacity: 1; filter: none; transform: none;
         transition: opacity .7s calc(.2s + var(--basalteX91-i)*.04s), filter .7s calc(.2s + var(--basalteX91-i)*.04s), transform .7s calc(.2s + var(--basalteX91-i)*.04s) cubic-bezier(.2, .8, .2, 1)
     }
+    #basalteX91 #basalteX91-nm .basalteX91-it { font-style: italic; color: var(--basalteX91-acc) }
 
-    #basalteX91 #basalteX91-nm .basalteX91-it {
-        font-style: italic;
-        color: var(--basalteX91-acc)
-    }
+    #basalteX91 .basalteX91-ds { margin: 0 0 22px; font: 400 13px/1.6 var(--basalteX91-sans); color: rgba(255, 255, 255, .66) }
 
-    #basalteX91 .basalteX91-ds {
-        margin: 0 0 22px;
-        font: 400 13px/1.6 var(--basalteX91-sans);
-        color: rgba(255, 255, 255, .66)
-    }
+    #basalteX91 .basalteX91-nr { display: flex; gap: 14px; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, .13); font-size: 12px; line-height: 1.4 }
+    #basalteX91 .basalteX91-nr:last-child { border-bottom: 1px solid rgba(255, 255, 255, .13) }
+    #basalteX91 .basalteX91-nr span { flex: none; width: 44px; font: 600 8.5px/1.7 var(--basalteX91-sans); letter-spacing: .24em; text-transform: uppercase; color: rgba(255, 255, 255, .5) }
+    #basalteX91 .basalteX91-nr em { font: italic 300 14px/1.3 var(--basalteX91-serif); color: #fff }
 
-    #basalteX91 .basalteX91-nr {
-        display: flex;
-        gap: 14px;
-        padding: 11px 0;
-        border-top: 1px solid rgba(255, 255, 255, .13);
-        font-size: 12px;
-        line-height: 1.4
-    }
-
-    #basalteX91 .basalteX91-nr:last-child {
-        border-bottom: 1px solid rgba(255, 255, 255, .13)
-    }
-
-    #basalteX91 .basalteX91-nr span {
-        flex: none;
-        width: 44px;
-        font: 600 8.5px/1.7 var(--basalteX91-sans);
-        letter-spacing: .24em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, .5)
-    }
-
-    #basalteX91 .basalteX91-nr em {
-        font: italic 300 14px/1.3 var(--basalteX91-serif);
-        color: #fff
-    }
-
-    #basalteX91 .basalteX91-pr {
-        display: flex;
-        align-items: baseline;
-        gap: 14px;
-        margin: 22px 0 18px
-    }
-
-    #basalteX91 .basalteX91-pr b {
-        font: 300 30px/1 var(--basalteX91-serif)
-    }
-
-    #basalteX91 .basalteX91-pr small {
-        font: 500 8.5px/1.4 var(--basalteX91-sans);
-        letter-spacing: .24em;
-        color: rgba(255, 255, 255, .55)
-    }
+    #basalteX91 .basalteX91-pr { display: flex; align-items: baseline; gap: 14px; margin: 22px 0 18px }
+    #basalteX91 .basalteX91-pr b { font: 300 30px/1 var(--basalteX91-serif) }
+    #basalteX91 .basalteX91-pr small { font: 500 8.5px/1.4 var(--basalteX91-sans); letter-spacing: .24em; color: rgba(255, 255, 255, .55) }
 
     #basalteX91 .basalteX91-add {
-        font: 600 10.5px/1 var(--basalteX91-sans);
-        letter-spacing: .24em;
-        text-transform: uppercase;
-        padding-bottom: 7px;
-        border-bottom: 1px solid var(--basalteX91-acc);
+        font: 600 10.5px/1 var(--basalteX91-sans); letter-spacing: .24em; text-transform: uppercase;
+        padding-bottom: 7px; border-bottom: 1px solid var(--basalteX91-acc);
         transition: color .3s, letter-spacing .3s
     }
+    #basalteX91 .basalteX91-add:hover { color: var(--basalteX91-acc); letter-spacing: .28em }
 
-    #basalteX91 .basalteX91-add:hover {
-        color: var(--basalteX91-acc);
-        letter-spacing: .28em
-    }
-
-    #basalteX91 .basalteX91-ft {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 34px;
-        font: 500 8.5px/1 var(--basalteX91-sans);
-        letter-spacing: .26em;
-        color: rgba(255, 255, 255, .45)
-    }
-
-    #basalteX91 .basalteX91-pg {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        color: rgba(255, 255, 255, .8)
-    }
-
-    #basalteX91 .basalteX91-pg button {
-        font-size: 20px;
-        line-height: 1;
-        padding: 4px 6px;
-        color: #fff
-    }
-
-    #basalteX91 .basalteX91-pg button:hover {
-        color: var(--basalteX91-acc)
-    }
+    #basalteX91 .basalteX91-ft { display: flex; justify-content: space-between; align-items: center; margin-top: 34px; font: 500 8.5px/1 var(--basalteX91-sans); letter-spacing: .26em; color: rgba(255, 255, 255, .45) }
+    #basalteX91 .basalteX91-pg { display: flex; align-items: center; gap: 12px; color: rgba(255, 255, 255, .8) }
+    #basalteX91 .basalteX91-pg button { font-size: 20px; line-height: 1; padding: 4px 6px; color: #fff }
+    #basalteX91 .basalteX91-pg button:hover { color: var(--basalteX91-acc) }
 
     @media (max-width:760px) {
         #basalteX91 .basalteX91-panel {
-            left: 0;
-            right: 0;
-            top: auto;
-            bottom: 0;
-            width: auto;
-            transform: none;
+            left: 0; right: 0; top: auto; bottom: 0; width: auto; transform: none;
             padding: 70px 24px calc(env(safe-area-inset-bottom, 0px) + 22px);
             background: linear-gradient(to top, #000 60%, transparent)
         }
-
-        #basalteX91 .basalteX91-back {
-            margin-bottom: 18px
-        }
-
-        #basalteX91 #basalteX91-nm {
-            font-size: 34px;
-            margin-bottom: 10px
-        }
-
-        #basalteX91 .basalteX91-ds {
-            font-size: 12px;
-            margin-bottom: 12px
-        }
-
-        #basalteX91 .basalteX91-nr {
-            padding: 7px 0
-        }
-
-        #basalteX91 .basalteX91-pr {
-            margin: 12px 0 12px
-        }
-
-        #basalteX91 .basalteX91-ft {
-            margin-top: 16px
-        }
-
-        #basalteX91 #basalteX91-shade {
-            background: linear-gradient(to top, #000 0, transparent 55%)
-        }
-
-        #basalteX91 .basalteX91-hero {
-            max-width: 86cqw
-        }
-
-        #basalteX91 .basalteX91-hero h1 {
-            font-size: 34px
-        }
-
-        #basalteX91 .basalteX91-hint {
-            display: none
-        }
-
-        #basalteX91 #basalteX91-pill {
-            font-size: 9px;
-            gap: 9px;
-            padding: 8px 14px
-        }
+        #basalteX91 .basalteX91-back { margin-bottom: 18px }
+        #basalteX91 #basalteX91-nm { font-size: 34px; margin-bottom: 10px }
+        #basalteX91 .basalteX91-ds { font-size: 12px; margin-bottom: 12px }
+        #basalteX91 .basalteX91-nr { padding: 7px 0 }
+        #basalteX91 .basalteX91-pr { margin: 12px 0 12px }
+        #basalteX91 .basalteX91-ft { margin-top: 16px }
+        #basalteX91 #basalteX91-shade { background: linear-gradient(to top, #000 0, transparent 55%) }
+        #basalteX91 .basalteX91-hero { max-width: 86cqw }
+        #basalteX91 .basalteX91-hero h1 { font-size: 34px }
+        #basalteX91 .basalteX91-hint { display: none }
+        #basalteX91 #basalteX91-pill { font-size: 9px; gap: 9px; padding: 8px 14px }
     }
 
     @media (max-width:760px) and (max-height:720px) {
-        #basalteX91 .basalteX91-ds {
-            display: none
-        }
+        #basalteX91 .basalteX91-ds { display: none }
     }
 
     @media (prefers-reduced-motion:reduce) {
-        #basalteX91 .basalteX91-grain {
-            animation: none
-        }
-
+        #basalteX91 .basalteX91-grain { animation: none }
         #basalteX91 .basalteX91-st,
-        #basalteX91 #basalteX91-nm .basalteX91-L {
-            transition: none !important
-        }
-
-        #basalteX91 #basalteX91-badge.basalteX91-pop {
-            animation: none
-        }
+        #basalteX91 #basalteX91-nm .basalteX91-L { transition: none !important }
+        #basalteX91 #basalteX91-badge.basalteX91-pop { animation: none }
     }
 
-    #basalteX91 {
-        container-type: size;
-    }
+    #basalteX91 { container-type: size; }
+    #basalteX91 #basalteX91-stage { touch-action: pan-y; }
+    #basalteX91 .basalteX91-panel { max-height: 100%; overflow-y: auto; }
 
-    #basalteX91 #basalteX91-stage {
-        touch-action: pan-y;
+    #basalteX91 .basalteX91-niche img { object-fit: contain; padding: 8%; filter: brightness(.95); }
+    #basalteX91 .basalteX91-refl img { object-fit: contain; aspect-ratio: .4807; }
+    #basalteX91 .basalteX91-lbl b { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 12px; }
+    #basalteX91 #basalteX91-nm { font-size: clamp(20px, 2.1cqw, 32px); overflow-wrap: anywhere; }
+    #basalteX91 .basalteX91-panel { width: min(35%, 420px); max-height: 80%; }
+    #basalteX91 .basalteX91-ds { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+    #basalteX91 .basalteX91-niche { cursor: pointer; }
+    #basalteX91 [hidden] { display: none !important; }
+    @media(max-width:760px) {
+        #basalteX91 { height: max(680px, 100svh); }
+        #basalteX91 .basalteX91-panel { width: 100%; max-height: 51%; padding: 18px 24px 24px; background: #08080c; }
+        #basalteX91 #basalteX91-pill { left: auto; right: 15px; transform: none; }
+        #basalteX91 .basalteX91-lbl { opacity: 1; }
+        #basalteX91 .basalteX91-hero { bottom: 4%; }
     }
-
-    #basalteX91 .basalteX91-panel {
-        max-height: 100%;
-        overflow-y: auto;
-    }
-
-    #basalteX91 .basalteX91-niche img {object-fit:contain; padding:8%; filter:brightness(.95);}
-    #basalteX91 .basalteX91-refl img {object-fit:contain; aspect-ratio: .4807;}
-    #basalteX91 .basalteX91-lbl b {overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; font-size:12px;}
-    #basalteX91 #basalteX91-nm {font-size:clamp(20px,2.1cqw,32px); overflow-wrap:anywhere;}
-    #basalteX91 .basalteX91-panel {width:min(35%,420px); max-height:80%;}
-    #basalteX91 .basalteX91-ds {display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden;}
-    #basalteX91 .basalteX91-niche {cursor:pointer;}
-    #basalteX91 [hidden] {display:none!important;}
-    @media(max-width:760px){
-        #basalteX91 {height: max(680px, 100svh);}
-        #basalteX91 .basalteX91-panel {width:100%; max-height:51%; padding:18px 24px 24px; background:#08080c;}
-        #basalteX91 #basalteX91-pill {left:auto;right:15px;transform:none;}
-        #basalteX91 .basalteX91-lbl {opacity:1;}
-        #basalteX91 .basalteX91-hero {bottom:4%;}
-    }
-    #basalteX91 #basalteX91-pt {text-decoration:line-through;}
-    #basalteX91 .basalteX91-lbl {opacity:1;}
-    #basalteX91.basalteX91-zoom .basalteX91-lbl {opacity:0;}
-    #basalteX91 .basalteX91-hint {max-width:35%;}
-    #basalteX91 #basalteX91-hn {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
-    #basalteX91 .basalteX91-ds {white-space:pre-line;display:block;max-height:140px;overflow:auto;}
-    #basalteX91 .basalteX91-niche.basalteX91-sel img {filter:brightness(1.1);}
-    @media(max-width:760px){
-      #basalteX91 .basalteX91-panel {max-height:50%;}
-      #basalteX91 .basalteX91-ds {display:block;max-height:85px;}
-      #basalteX91 .basalteX91-hero h1 {font-size:clamp(25px,7vw,34px);}
+    #basalteX91 #basalteX91-pt { text-decoration: line-through; }
+    #basalteX91 .basalteX91-lbl { opacity: 1; }
+    #basalteX91.basalteX91-zoom .basalteX91-lbl { opacity: 0; }
+    #basalteX91 .basalteX91-hint { max-width: 35%; }
+    #basalteX91 #basalteX91-hn { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #basalteX91 .basalteX91-ds { white-space: pre-line; display: block; max-height: 140px; overflow: auto; }
+    #basalteX91 .basalteX91-niche.basalteX91-sel img { filter: brightness(1.1); }
+    @media(max-width:760px) {
+        #basalteX91 .basalteX91-panel { max-height: 50%; }
+        #basalteX91 .basalteX91-ds { display: block; max-height: 85px; }
+        #basalteX91 .basalteX91-hero h1 { font-size: clamp(25px, 7vw, 34px); }
     }
     /* Keep the tall niche stationary; animate only the bottle inside it. */
     #basalteX91 .basalteX91-niche img {
         object-fit: contain; padding: 7%; object-position: center bottom;
-        transform: translate3d(0,110%,0); opacity: 0;
-        transition: transform 1.15s cubic-bezier(.16,1,.3,1), opacity .65s ease, filter .5s;
-        transition-delay: var(--basalteX91-rise-delay,0ms);
+        transform: translate3d(0, 110%, 0); opacity: 0;
+        transition: transform 1.15s cubic-bezier(.16, 1, .3, 1), opacity .65s ease, filter .5s;
+        transition-delay: var(--basalteX91-rise-delay, 0ms);
     }
-    #basalteX91.basalteX91-entered .basalteX91-niche img {transform: translate3d(0,0,0); opacity:1;}
-    #basalteX91 .basalteX91-refl {opacity:0;}
-    #basalteX91.basalteX91-entered .basalteX91-refl {opacity:.8; transition:opacity 1s .8s;}
-    @media(prefers-reduced-motion:reduce){
-        #basalteX91 .basalteX91-niche img {transform:none;opacity:1;transition:none;}
+    #basalteX91.basalteX91-entered .basalteX91-niche img { transform: translate3d(0, 0, 0); opacity: 1; }
+    #basalteX91 .basalteX91-refl { opacity: 0; }
+    #basalteX91.basalteX91-entered .basalteX91-refl { opacity: .8; transition: opacity 1s .8s; }
+    @media(prefers-reduced-motion:reduce) {
+        #basalteX91 .basalteX91-niche img { transform: none; opacity: 1; transition: none; }
+    }
+
+    /* ---- layout fix: shorter niche, bigger bottle, no overlap ---- */
+    #basalteX91 .basalteX91-niche img {
+        object-fit: cover; padding: 0; object-position: center center;
+    }
+    #basalteX91 .basalteX91-refl img {
+        object-fit: cover; aspect-ratio: .72;
+    }
+    /* wider card + rounded corners */
+    #basalteX91 .basalteX91-niche { border-radius: 22px; }
+    #basalteX91 .basalteX91-refl { border-radius: 0 0 22px 22px; }
+    #basalteX91 .basalteX91-shade { border-radius: 22px; }
+    #basalteX91 .basalteX91-hero {
+        max-width: none;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 3.5cqh);
+    }
+    #basalteX91 .basalteX91-hero h1 {
+        font-size: clamp(28px, 3.2cqw, 48px);
+        white-space: nowrap;
+        margin: 8px 0;
+    }
+    #basalteX91 .basalteX91-lbl b { font-size: 12px; }
+    @media (max-width:760px) {
+        #basalteX91 .basalteX91-hero h1 { font-size: clamp(24px, 7vw, 32px); }
     }
 </style>
 <section id="basalteX91" aria-label="Perfume collection">
@@ -883,7 +478,7 @@ if ($basalteX91Products):
         <p class="basalteX91-ds basalteX91-st" id="basalteX91-ds" style="--basalteX91-d:.5s"></p>
         <div class="basalteX91-st" id="basalteX91-nt" style="--basalteX91-d:.6s"></div>
         <div class="basalteX91-pr basalteX91-st" style="--basalteX91-d:.7s"><b id="basalteX91-pp"></b><small id="basalteX91-pt"></small></div>
-        
+
         <div class="basalteX91-ft basalteX91-st" style="--basalteX91-d:.9s"><span>ESC TO RETURN</span><span class="basalteX91-pg"><button class="basalteX91-button" type="button" id="basalteX91-prev" aria-label="Previous perfume">‹</button><span id="basalteX91-cnt"></span><button class="basalteX91-button" type="button" id="basalteX91-next" aria-label="Next perfume">›</button></span></div>
     </aside>
     <div id="basalteX91-curtain"></div>
@@ -965,10 +560,10 @@ if ($basalteX91Products):
             n.addEventListener("blur", function() {
                 hot(-1);
             });
+            /* click -> product details page (works with Enter key too) */
             n.addEventListener("click", function() {
                 if (swiped > performance.now()) return;
-                if (mode === "wall") { section.classList.add("basalteX91-entered"); open(i); }
-                else if (i !== idx) go(i);
+                window.location.href = d.u;
             });
         });
 
@@ -979,13 +574,13 @@ if ($basalteX91Products):
             mob = vw <= 760;
             var cols = mob ? Math.min(2,D.length) : D.length;
             var rows = Math.ceil(D.length / cols);
-            W = mob ? Math.min(vw * .36, vh * .135) : Math.min(vw * .15, vh * .29);
-            H = W / .4807;
-            var gap = W * (mob ? .35 : .52), total = cols * W + (cols-1)*gap;
+            W = mob ? Math.min(vw * .40, vh * .16) : Math.min(vw * .18, vh * .30);
+            H = W / .72;
+            var gap = W * (mob ? .35 : .42), total = cols * W + (cols-1)*gap;
             var x0 = (vw-total)/2;
             D.forEach(function(d,i){
                 var x = x0 + (i % cols)*(W+gap);
-                var top = mob ? vh*.12 + Math.floor(i/cols)*(H+vh*.065) : vh*.78-H;
+                var top = mob ? vh*.12 + Math.floor(i/cols)*(H+vh*.09) : vh*.66-H;
                 var bot = top + H;
                 cx[i] = x + W / 2;
                 cy[i] = top + H / 2;
@@ -1035,7 +630,7 @@ if ($basalteX91Products):
         /* ---- state ---- */
         function accent(i) {
             root.style.setProperty("--basalteX91-acc", D[i].c);
-            $("#basalteX91-hn").textContent = "SELECT A FRAGRANCE TO COME CLOSER";
+            $("#basalteX91-hn").textContent = "CLICK A FRAGRANCE TO VIEW";
         }
 
         function hot(i) {
